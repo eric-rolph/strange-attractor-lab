@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
   --ink: #eee6d7;
-  --muted: #aaa08f;
-  --dim: #756c5f;
+  --muted: #b7ad9c;
+  --dim: #968b7a;
   --field: #050403;
   --panel: #0e0b08;
   --line: rgba(238, 224, 197, 0.13);
@@ -77,14 +77,14 @@ h2 {
 
 .brand-mark {
   display: grid;
-  width: 31px;
-  height: 31px;
+  width: 32px;
+  height: 32px;
   place-items: center;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   color: var(--glow);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -95,15 +95,15 @@ h2 {
 
 .brand strong {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .brand small {
   margin-top: 2px;
   color: var(--dim);
-  font-size: 7px;
-  letter-spacing: 0.17em;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -112,8 +112,8 @@ h2 {
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -128,24 +128,24 @@ h2 {
 
 .orientation {
   display: grid;
-  grid-template-columns: minmax(300px, 0.8fr) minmax(500px, 1.3fr) minmax(190px, 0.5fr);
-  gap: 32px;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(420px, 1.2fr) minmax(210px, 0.6fr);
+  gap: 28px;
   align-items: center;
-  padding: 30px 0 28px;
+  padding: 26px 0 24px;
 }
 
 .eyebrow,
 .section-kicker {
   color: var(--ember);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 h1 {
   margin-bottom: 0;
-  font-size: clamp(35px, 4.3vw, 66px);
+  font-size: clamp(35px, 4.1vw, 62px);
   line-height: 0.95;
   letter-spacing: -0.055em;
 }
@@ -155,7 +155,7 @@ h1 {
   gap: 7px;
   color: #cbbda7;
   font-family: "Courier New", monospace;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .equation {
@@ -170,7 +170,7 @@ h1 {
 
 .equation-axis {
   display: inline-block;
-  width: 22px;
+  width: 24px;
 }
 
 .orientation-note {
@@ -179,8 +179,8 @@ h1 {
   border-left: 1px solid var(--line-strong);
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .laboratory {
@@ -226,14 +226,14 @@ h1 {
 }
 
 .mode-button {
-  min-height: 29px;
-  padding: 0 11px;
+  min-height: 31px;
+  padding: 0 12px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--dim);
   cursor: pointer;
-  font-size: 7px;
-  letter-spacing: 0.13em;
+  font-size: 10px;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   transition: 140ms ease;
 }
@@ -251,7 +251,7 @@ h1 {
 }
 
 .iteration-display {
-  min-width: 95px;
+  min-width: 110px;
   text-align: right;
 }
 
@@ -259,13 +259,13 @@ h1 {
   display: block;
   color: var(--cream);
   font-family: "Courier New", monospace;
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .iteration-display small {
   color: var(--dim);
-  font-size: 7px;
-  letter-spacing: 0.16em;
+  font-size: 10px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -339,9 +339,9 @@ h1 {
   position: absolute;
   right: 14px;
   bottom: 12px;
-  padding: 6px 8px;
-  font-size: 6px;
-  letter-spacing: 0.15em;
+  padding: 6px 10px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   pointer-events: none;
 }
@@ -353,16 +353,16 @@ h1 {
   transform: translate(-50%, -50%);
   padding: 18px 22px;
   text-align: center;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .viewport-footer {
   display: grid;
-  grid-template-columns: repeat(3, minmax(80px, auto)) minmax(270px, 1fr);
+  grid-template-columns: repeat(3, minmax(92px, auto)) minmax(270px, 1fr);
   gap: 20px;
   align-items: center;
-  min-height: 90px;
+  min-height: 94px;
   padding: 14px 20px;
   border-top: 1px solid var(--line);
 }
@@ -376,8 +376,8 @@ h1 {
 .measure span,
 .legend-scale span {
   color: var(--dim);
-  font-size: 7px;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
@@ -385,17 +385,17 @@ h1 {
   margin: 4px 0 2px;
   color: var(--glow);
   font-family: "Courier New", monospace;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
 }
 
 .measure small {
   color: var(--dim);
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .measure-secondary {
-  opacity: 0.62;
+  opacity: 0.78;
 }
 
 .encoding-legend {
@@ -419,14 +419,14 @@ h1 {
 .legend-copy strong {
   color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
 }
 
 .legend-copy span,
 .encoding-legend p {
   color: var(--dim);
-  font-size: 7px;
+  font-size: 11px;
 }
 
 .legend-scale {
@@ -486,8 +486,8 @@ h1 {
   background: transparent;
   color: var(--dim);
   cursor: pointer;
-  font-size: 7px;
-  letter-spacing: 0.15em;
+  font-size: 10px;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
@@ -496,34 +496,34 @@ h1 {
 }
 
 .control-group {
-  padding: 19px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
 }
 
 .group-heading {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .group-heading h3 {
   margin: 0;
   color: var(--ink);
   font-family: inherit;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 .group-heading span {
   color: var(--dim);
-  font-size: 7px;
-  letter-spacing: 0.13em;
+  font-size: 10px;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
 .controls {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .control span {
@@ -532,8 +532,8 @@ h1 {
   align-items: baseline;
   margin-bottom: 8px;
   color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  letter-spacing: 0.03em;
 }
 
 .control b {
@@ -547,7 +547,7 @@ h1 {
 .control output {
   color: var(--cream);
   font-family: "Courier New", monospace;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 input[type="range"] {
@@ -561,9 +561,18 @@ input[type="range"] {
 }
 
 input[type="range"]::-webkit-slider-thumb {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   appearance: none;
+  border: 2px solid #120b06;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 0 1px var(--glow);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
   border: 2px solid #120b06;
   border-radius: 50%;
   background: var(--glow);
@@ -573,12 +582,12 @@ input[type="range"]::-webkit-slider-thumb {
 .encoding-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  gap: 6px;
 }
 
 .encoding-button {
-  min-height: 45px;
-  padding: 8px 9px;
+  min-height: 48px;
+  padding: 8px 10px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--dim);
@@ -596,13 +605,13 @@ input[type="range"]::-webkit-slider-thumb {
   margin-bottom: 3px;
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
 }
 
 .encoding-button span {
-  font-size: 6px;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -617,11 +626,11 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .group-note {
-  min-height: 30px;
+  min-height: 34px;
   margin: 10px 0 0;
   color: var(--dim);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -641,11 +650,11 @@ input[type="range"]::-webkit-slider-thumb {
 
 .primary-button,
 .secondary-button {
-  min-height: 38px;
+  min-height: 40px;
   border: 1px solid var(--line-strong);
   cursor: pointer;
-  font-size: 7px;
-  letter-spacing: 0.13em;
+  font-size: 10px;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   transition: 140ms ease;
 }
@@ -704,7 +713,7 @@ input[type="range"]::-webkit-slider-thumb {
   margin: 8px 0 0;
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -713,8 +722,8 @@ footer {
   justify-content: space-between;
   padding: 20px 0 28px;
   color: var(--dim);
-  font-size: 7px;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 

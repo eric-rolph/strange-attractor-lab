@@ -268,6 +268,8 @@ exportButton.addEventListener("click", () => {
     orbitCanvas.toBlob((blob) => {
       if (blob) {
         downloadBlob(blob);
+      } else {
+        exportButton.textContent = "Export PNG";
       }
     }, "image/png");
   } else {
@@ -519,12 +521,26 @@ function compactNumber(value: number): string {
   return numberFormat.format(value);
 }
 
+const pulseTimers = new WeakMap<HTMLButtonElement, number>();
+const pulseOriginals = new WeakMap<HTMLButtonElement, string>();
+
 function pulseButton(button: HTMLButtonElement, text: string): void {
-  const original = button.textContent;
+  const existingTimer = pulseTimers.get(button);
+  if (existingTimer !== undefined) {
+    window.clearTimeout(existingTimer);
+  } else {
+    pulseOriginals.set(button, button.textContent ?? "");
+  }
   button.textContent = text;
-  window.setTimeout(() => {
-    button.textContent = original;
+  const timer = window.setTimeout(() => {
+    pulseTimers.delete(button);
+    const original = pulseOriginals.get(button);
+    pulseOriginals.delete(button);
+    if (original !== undefined) {
+      button.textContent = original;
+    }
   }, 900);
+  pulseTimers.set(button, timer);
 }
 
 function showMessage(message: string): void {
