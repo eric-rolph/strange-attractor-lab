@@ -3,6 +3,9 @@ type Rgb = [number, number, number];
 
 export type FieldEncoding = "density" | "speed" | "curvature" | "direction";
 
+export const MAX_DE_JONG_SPEED = 4 * Math.SQRT2;
+const MIN_DISPLAY_PEAK = 16;
+
 const PALETTE: Rgba[] = [
   [5, 4, 3, 255],
   [24, 7, 4, 255],
@@ -46,6 +49,19 @@ export function normalizeDensity(value: number, peak: number): number {
   return Math.min(1, Math.log1p(value) / Math.log1p(peak));
 }
 
+export function computeDisplayPeak(peak: number): number {
+  return Math.max(MIN_DISPLAY_PEAK, Number.isFinite(peak) ? peak : 0);
+}
+
+export function toneMapDensity(normalized: number): number {
+  const clamped = clamp(normalized);
+  if (clamped === 0) {
+    return 0;
+  }
+
+  return Math.sqrt(clamped);
+}
+
 export function colorizeDensity(normalized: number): Rgba {
   const clamped = Math.max(0, Math.min(1, normalized));
   const scaled = clamped * (PALETTE.length - 1);
@@ -68,7 +84,7 @@ export function normalizeSignal(
   value: number,
 ): number {
   if (encoding === "speed") {
-    return clamp(value / 3);
+    return clamp(value / MAX_DE_JONG_SPEED);
   }
 
   if (encoding === "curvature") {
@@ -96,12 +112,11 @@ export function colorizeField(
     SIGNAL_PALETTES[encoding],
     clamp(normalizedSignal),
   );
-  const strength = 0.12 + 0.88 * Math.sqrt(density);
 
   return [
-    Math.round(FIELD_COLOR[0] + (signalColor[0] - FIELD_COLOR[0]) * strength),
-    Math.round(FIELD_COLOR[1] + (signalColor[1] - FIELD_COLOR[1]) * strength),
-    Math.round(FIELD_COLOR[2] + (signalColor[2] - FIELD_COLOR[2]) * strength),
+    Math.round(FIELD_COLOR[0] + (signalColor[0] - FIELD_COLOR[0]) * density),
+    Math.round(FIELD_COLOR[1] + (signalColor[1] - FIELD_COLOR[1]) * density),
+    Math.round(FIELD_COLOR[2] + (signalColor[2] - FIELD_COLOR[2]) * density),
     255,
   ];
 }

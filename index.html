@@ -85,20 +85,32 @@
           </div>
 
           <div class="viewport-footer">
-            <div class="measure">
-              <span>Coverage</span>
-              <strong id="coverage">0.00%</strong>
-              <small>visited pixels</small>
-            </div>
-            <div class="measure">
-              <span id="signal-label">Max revisit</span>
-              <strong id="signal-summary">0</strong>
-              <small id="signal-unit">pixel hits</small>
-            </div>
-            <div class="measure measure-secondary">
-              <span>Sampling rate</span>
-              <strong id="rate">0</strong>
-              <small>points / sec</small>
+            <div class="metrics-strip">
+              <div class="measure">
+                <span>Coverage</span>
+                <strong id="coverage">0.00%</strong>
+                <small>visited pixels</small>
+              </div>
+              <div class="measure">
+                <span id="signal-label">Max revisit</span>
+                <strong id="signal-summary">0</strong>
+                <small id="signal-unit">pixel hits</small>
+              </div>
+              <div class="measure measure-secondary">
+                <span>Sampling rate</span>
+                <strong id="rate">0</strong>
+                <small>points / sec</small>
+              </div>
+              <div class="measure measure-spectrum">
+                <span>Lyapunov</span>
+                <strong id="lyapunov">—</strong>
+                <small id="lyapunov-regime">λ₁, λ₂ / step</small>
+              </div>
+              <div class="measure">
+                <span>Dimension</span>
+                <strong id="kaplan-yorke">—</strong>
+                <small>Kaplan–Yorke D<sub>KY</sub></small>
+              </div>
             </div>
 
             <div id="field-legend" class="encoding-legend">
