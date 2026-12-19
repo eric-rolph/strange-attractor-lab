@@ -1,6 +1,7 @@
 import type { AttractorParams } from "./attractor";
-import { DEFAULT_PARAMS } from "./attractor";
+import { DEFAULT_PARAMS, estimateLyapunovSpectrum } from "./attractor";
 import type { FieldEncoding } from "./density";
+import type { SimulationStats } from "./field-simulation";
 import { OrbitRenderer } from "./orbit-renderer";
 import {
   JOURNEY_PRESETS,
@@ -12,13 +13,7 @@ import "./styles.css";
 
 type StatsMessage = {
   type: "stats";
-  iterations: number;
-  peak: number;
-  rate: number;
-  paused: boolean;
-  coverage: number;
-  meanSignal: number;
-};
+} & SimulationStats;
 
 type ExportMessage = {
   type: "export";
@@ -97,6 +92,9 @@ const coverageElement = getElement<HTMLElement>("coverage");
 const signalLabel = getElement<HTMLElement>("signal-label");
 const signalSummary = getElement<HTMLElement>("signal-summary");
 const signalUnit = getElement<HTMLElement>("signal-unit");
+const lyapunovElement = getElement<HTMLElement>("lyapunov");
+const lyapunovRegimeElement = getElement<HTMLElement>("lyapunov-regime");
+const kaplanYorkeElement = getElement<HTMLElement>("kaplan-yorke");
 const runStatus = getElement<HTMLSpanElement>("run-status");
 const pauseButton = getElement<HTMLButtonElement>("pause-button");
 const pauseLabel = getElement<HTMLSpanElement>("pause-label");
@@ -146,6 +144,10 @@ let latestStats: StatsMessage = {
   paused: false,
   coverage: 0,
   meanSignal: 0,
+  lyapunov1: null,
+  lyapunov2: null,
+  kaplanYorkeDimension: null,
+  lyapunovSamples: 0,
 };
 
 if (!("transferControlToOffscreen" in fieldCanvas)) {
@@ -192,11 +194,18 @@ simulation.addEventListener("message", (event: MessageEvent<StatsMessage | Expor
 
   if (message.type === "stats") {
     latestStats = message;
-    iterationsElement.textContent = compactNumber(message.iterations);
-    iterationsElement.title = numberFormat.format(message.iterations);
+    const displayIterations = Math.round(message.iterations);
+    iterationsElement.textContent = compactNumber(displayIterations);
+    iterationsElement.title = numberFormat.format(displayIterations);
     rateElement.textContent = compactNumber(message.rate);
     coverageElement.textContent = `${(message.coverage * 100).toFixed(2)}%`;
     updateSignalSummary(message);
+    updateSpectrumDisplay(
+      message.lyapunov1,
+      message.lyapunov2,
+      message.kaplanYorkeDimension,
+      message.lyapunovSamples,
+    );
     updateRunStatus();
     return;
   }
@@ -333,6 +342,18 @@ function applyParams(
   const now = performance.now();
   if (transition === "reset" || now - lastOrbitUpdate > 85) {
     orbitRenderer.updateParams(params);
+    if (view === "orbit") {
+      const spectrum = estimateLyapunovSpectrum(params, {
+        burnIn: 200,
+        steps: 4_000,
+      });
+      updateSpectrumDisplay(
+        spectrum.lambda1,
+        spectrum.lambda2,
+        spectrum.kaplanYorkeDimension,
+        spectrum.samples,
+      );
+    }
     lastOrbitUpdate = now;
   }
 }
@@ -436,6 +457,18 @@ function setView(nextView: ViewMode): void {
   setPressed(fieldViewButton, !orbiting);
   setPressed(orbitViewButton, orbiting);
   orbitRenderer.setActive(orbiting);
+  if (orbiting && latestStats.lyapunovSamples === 0) {
+    const spectrum = estimateLyapunovSpectrum(params, {
+      burnIn: 200,
+      steps: 4_000,
+    });
+    updateSpectrumDisplay(
+      spectrum.lambda1,
+      spectrum.lambda2,
+      spectrum.kaplanYorkeDimension,
+      spectrum.samples,
+    );
+  }
   applyPauseState();
 }
 
@@ -461,7 +494,10 @@ function updateEncodingUI(): void {
 
 function updateSignalSummary(stats: StatsMessage): void {
   if (encoding === "density") {
-    signalSummary.textContent = numberFormat.format(stats.peak);
+    signalSummary.textContent =
+      stats.peak > 0 && stats.peak < 1
+        ? stats.peak.toFixed(2)
+        : numberFormat.format(Math.round(stats.peak));
   } else if (encoding === "speed") {
     signalSummary.textContent = stats.meanSignal.toFixed(3);
   } else if (encoding === "curvature") {
@@ -473,6 +509,50 @@ function updateSignalSummary(stats: StatsMessage): void {
       .toFixed(1)
       .replace("-", "−")}°`;
   }
+}
+
+function formatSignedMetric(value: number, digits = 3): string {
+  const fixed = value.toFixed(digits);
+  const zero = (0).toFixed(digits);
+  if (fixed === `-${zero}` || fixed === zero) {
+    return zero;
+  }
+  return value > 0 ? `+${fixed}` : fixed.replace("-", "−");
+}
+
+function classifyDynamics(lambda1: number): string {
+  if (lambda1 > 1e-3) {
+    return "chaotic";
+  }
+  if (lambda1 < -1e-3) {
+    return "periodic";
+  }
+  return "marginal";
+}
+
+function updateSpectrumDisplay(
+  lambda1: number | null,
+  lambda2: number | null,
+  dimension: number | null,
+  samples: number,
+): void {
+  if (
+    lambda1 === null ||
+    lambda2 === null ||
+    dimension === null ||
+    samples <= 0
+  ) {
+    lyapunovElement.textContent = "—";
+    lyapunovElement.title = "Awaiting trajectory samples";
+    lyapunovRegimeElement.textContent = "λ₁, λ₂ / step";
+    kaplanYorkeElement.textContent = "—";
+    return;
+  }
+
+  lyapunovElement.textContent = `${formatSignedMetric(lambda1)}, ${formatSignedMetric(lambda2)}`;
+  lyapunovElement.title = `λ₁ = ${formatSignedMetric(lambda1, 4)}, λ₂ = ${formatSignedMetric(lambda2, 4)} (${numberFormat.format(samples)} QR steps)`;
+  lyapunovRegimeElement.textContent = `λ₁, λ₂ · ${classifyDynamics(lambda1)}`;
+  kaplanYorkeElement.textContent = dimension.toFixed(3);
 }
 
 function applyPauseState(): void {
