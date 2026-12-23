@@ -1,58 +1,81 @@
 # Strange Attractor Laboratory
 
+Four sliders reshape a strange attractor, a tangled shape drawn by feeding one pair of equations its own answers millions of times. It runs in the browser.
+
+**[Open the live laboratory](https://strange-attractor-lab.ericrolph.workers.dev/)** or watch the video:
+
 <a href="https://youtu.be/FJFmANohLs4" target="_blank">
-  <img src="https://img.youtube.com/vi/FJFmANohLs4/maxresdefault.jpg" alt="Watch the video" width="600" />
+  <img src="https://img.youtube.com/vi/FJFmANohLs4/maxresdefault.jpg" alt="The laboratory page: a glowing orange looped shape on black, with sliders and color buttons on the right. Opens the video on YouTube." width="600" />
 </a>
 
-An interactive, density-rendered De Jong strange attractor:
+You need a browser with `OffscreenCanvas`. The 3D view also needs WebGL 2.
+
+## The equation
+
+This is a De Jong attractor. The page opens with these values:
 
 ```text
 x' = sin(1.51y) - cos(-1.54x)
 y' = sin(1.36x) - cos(-1.75y)
 ```
 
-The browser runs millions of iterations in a dedicated Web Worker, accumulates
-pixel hit counts, and maps logarithmic density through an analytical color
-model. The UI stays responsive while the image grows increasingly detailed.
+A dedicated Web Worker runs the iterations and counts how often each pixel is hit. Brighter pixels were visited more often, on a logarithmic scale. The controls stay responsive while the image grows more detailed.
 
-[Open the live laboratory](https://strange-attractor-lab.ericrolph.workers.dev/)
+## Views and motion
 
-## Motion modes
+| Control | What it does |
+| --- | --- |
+| **Field** | Shows the detailed 2D density image. |
+| **Orbit** | Shows the path in 3D as a delay embedding: x, y and an earlier x. Drag to orbit, and use the wheel or trackpad to zoom. |
+| **Morph changes** | Eases slider changes through the equations in between while the old shape fades. |
+| **Auto journey** | Moves through five presets. Stop it at any point to explore by hand. |
 
-- **Field** renders the high-detail 2D density accumulation.
-- **Orbit** turns the trajectory into a genuine 3D delay embedding. Drag to orbit and use the wheel or trackpad to zoom.
-- **Morph** eases slider changes through intermediate equation states while previous structures fade.
-- **Auto journey** moves through curated coefficient presets and can be stopped at any point for manual exploration.
+If your system asks for reduced motion, Morph starts switched off and Orbit doesn't turn by itself.
+
+**Export PNG** saves the current view.
 
 ## Analytical color
 
-Lightness always represents visit density. Field view can use hue to reveal a
-second mathematical property without losing the attractor's spatial structure:
+In Field view, lightness always shows visit density. Hue can show a second property of the same path:
 
-- **Density** uses a warm sequential palette to show visit frequency alone.
-- **Speed** shows the distance traveled between successive points.
-- **Curvature** uses a diverging palette to show signed left and right turns.
-- **Direction** uses cyclic hue to show the orbit's angle of travel.
+| Color by | What the hue shows |
+| --- | --- |
+| **Density** | Visit frequency alone, in a warm sequential palette |
+| **Speed** | The distance between one point and the next |
+| **Curvature** | Left and right turns, in a diverging palette |
+| **Direction** | The angle of travel, in a cyclic palette |
 
-Adjacent legends state the active encoding. The viewport also reports pixel
-coverage and a summary of the selected signal.
+A legend under the image explains the current colors. The page also reports pixel coverage, a summary of the chosen property, the sampling rate, the two Lyapunov exponents and the Kaplan–Yorke dimension.
 
 ## Local development
+
+You need [Node.js](https://nodejs.org) 22.12 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal.
+Open the Vite URL shown in the terminal. The development server also accepts connections from other devices on your network.
 
-## Verification
+To run the tests, typecheck, production build and a Wrangler dry-run deployment:
 
 ```bash
 npm run check
 ```
 
-This runs the test suite, typecheck, production build, and a Wrangler dry-run deployment.
+## Architecture
+
+| Part | File |
+| --- | --- |
+| Attractor equations, Lyapunov exponents and dimension | `src/attractor.ts` |
+| Point counting and per-pixel signals | `src/field-simulation.ts` |
+| Density and signal normalization, and the palettes | `src/density.ts` |
+| Background simulation and `OffscreenCanvas` drawing | `src/simulation.worker.ts` |
+| 3D orbit view | `src/orbit-renderer.ts` |
+| Journey presets, morphing and the delay embedding | `src/motion.ts` |
+| Controls, statistics, resizing and export | `src/main.ts` |
+| Cloudflare Worker health endpoint and static files | `worker/index.ts` |
 
 ## Deployment
 
@@ -65,10 +88,6 @@ The repository requires two Actions secrets:
 
 The token should have permission to edit Workers.
 
-## Architecture
+## License
 
-- `src/attractor.ts`: pure attractor equations
-- `src/density.ts`: density and signal normalization plus bivariate palette mapping
-- `src/simulation.worker.ts`: high-volume simulation and `OffscreenCanvas` rendering
-- `src/main.ts`: controls, statistics, resize handling, and export
-- `worker/index.ts`: Cloudflare Worker health endpoint and static asset delegation
+[MIT](LICENSE)
